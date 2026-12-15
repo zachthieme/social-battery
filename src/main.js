@@ -95,15 +95,23 @@ async function save() {
 async function main() {
     await load();
 
-    const blink = setInterval(function () {
+    // One ticker for the blink and the redraw, scheduled with setTimeout
+    // each time: the BUSY Bar's runtime does not run setInterval reliably.
+    let ticker = null;
+    let sinceRedraw = 0;
+    function tick() {
+        if (stopped) return;
+        sinceRedraw += BLINK_MS;
         if (shown === 1 && level === 1) {
             blinkOn = !blinkOn;
             draw();
+        } else if (sinceRedraw >= REDRAW_MS) {
+            draw();
         }
-    }, BLINK_MS);
-    const redraw = setInterval(function () {
-        if (shown !== 1) draw();
-    }, REDRAW_MS);
+        if (sinceRedraw >= REDRAW_MS) sinceRedraw = 0;
+        ticker = setTimeout(tick, BLINK_MS);
+    }
+    ticker = setTimeout(tick, BLINK_MS);
 
     const unbind = listen("input", function (event) {
         if (stopped) return;
@@ -117,8 +125,7 @@ async function main() {
         } else if (event.key === "back" && event.action === "short") {
             stopped = true;
             run++;
-            clearInterval(blink);
-            clearInterval(redraw);
+            clearTimeout(ticker);
             clearTimeout(saveTimer);
             save().then(function () {
                 call("DELETE", "display/draw?application_name=" + APP).catch(function () {});
