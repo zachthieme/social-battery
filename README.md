@@ -16,15 +16,6 @@ BUSY Bar, so it is where you left it next time.
 
 Works offline.
 
-## Build
-
-```sh
-npm install
-npm run build          # dist/io.github.zachthieme.socialbatt.tgz
-npm run app:install    # installs it on a BUSY Bar connected over USB
-npm run app:run
-```
-
 ## License
 
 MIT, pixel art included.
