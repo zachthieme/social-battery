@@ -1,5 +1,5 @@
 # The catalog entry: goes in busy-app/busy-apps-catalog as
-# applications/io.github.zachthieme.social_battery/manifest.yml.
+# applications/io.github.zachthieme.socialbatt/manifest.yml.
 sourcecode:
   type: git
   location:

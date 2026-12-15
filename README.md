@@ -20,7 +20,7 @@ Works offline.
 
 ```sh
 npm install
-npm run build          # dist/io.github.zachthieme.social_battery.tgz
+npm run build          # dist/io.github.zachthieme.socialbatt.tgz
 npm run app:install    # installs it on a BUSY Bar connected over USB
 npm run app:run
 ```
