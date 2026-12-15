@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "io.github.zachthieme.social_battery",
+  "name": "Social Battery",
+  "version": "1.0.0",
+  "api_version": "29.1.0",
+  "description": "A health meter for how much socializing you have left.",
+  "author": "Zach Thieme"
+}
