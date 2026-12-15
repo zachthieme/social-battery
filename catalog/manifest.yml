@@ -4,7 +4,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/zachthieme/social-battery.git
-    commit_sha: FILL_IN_THE_40_CHARACTER_SHA  # v1.0.0
+    commit_sha: 7a9da6dc2fbd57f207c6c2488c7cfb08b294dac3  # v1.0.0
 category: social
 short_description: "A video game health meter for your social energy: set it with the wheel, recharge it with OK."
 description: "@README.md"
